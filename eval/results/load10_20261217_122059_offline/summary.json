@@ -1,0 +1,29 @@
+[
+  {
+    "endpoint": "transactions",
+    "users": 10,
+    "requests": 100,
+    "errors": 0,
+    "mean_s": 0.21494588,
+    "p95_s": 0.344944,
+    "sources": {
+      "database": 100
+    },
+    "target_s": 1,
+    "passed": true
+  },
+  {
+    "endpoint": "policy",
+    "users": 10,
+    "requests": 40,
+    "errors": 0,
+    "mean_s": 3.0631651,
+    "p95_s": 6.875711,
+    "sources": {
+      "fallback": 35,
+      "guardrail": 5
+    },
+    "target_s": 10,
+    "passed": null
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "approver_id": "nv_101",
+    "full_name": "Nguyen Van L1",
+    "role": "staff_l1"
+  },
+  {
+    "approver_id": "nv_102",
+    "full_name": "Tran Thi L2",
+    "role": "staff_l2"
+  },
+  {
+    "approver_id": "nv_103",
+    "full_name": "Le Van L3",
+    "role": "staff_l3"
+  },
+  {
+    "approver_id": "nv_104",
+    "full_name": "Pham Van L4_1",
+    "role": "staff_l4"
+  },
+  {
+    "approver_id": "nv_105",
+    "full_name": "Hoang Thi L4_2",
+    "role": "staff_l4"
+  },
+  {
+    "approver_id": "nv_sec",
+    "full_name": "An Ninh Security",
+    "role": "security_officer"
+  },
+  {
+    "approver_id": "nv_editor",
+    "full_name": "Bien Tap Vien Workflow",
+    "role": "workflow_editor"
+  },
+  {
+    "approver_id": "nv_wfadmin",
+    "full_name": "Quan Tri Quy Trinh",
+    "role": "workflow_admin"
+  }
+]

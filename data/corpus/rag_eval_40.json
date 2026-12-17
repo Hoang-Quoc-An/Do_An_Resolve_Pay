@@ -1,0 +1,282 @@
+[
+  {
+    "id": "RAG-01",
+    "group": "chuyen_nham",
+    "question": "Tôi chuyển nhầm tiền cho người khác, ví có thể tự thu hồi không?",
+    "expected_clause": "SOP-TRUNGGIAN-KHONGTHUHOI",
+    "expected_answer": "Nếu giao dịch hợp lệ đã thành công và không có dấu hiệu gian lận, ví không tự trừ tiền của người nhận."
+  },
+  {
+    "id": "RAG-02",
+    "group": "chuyen_nham",
+    "question": "Tôi gõ sai số người nhận nhưng tiền đã tới đúng số tôi nhập. Ví có hoàn lại khoản này cho tôi không?",
+    "expected_clause": "SOP-TRUNGGIAN-KHONGTHUHOI",
+    "expected_answer": "Khi không có dấu hiệu gian lận, ví không tạo đề xuất hoàn tiền cho chuyển nhầm hợp lệ."
+  },
+  {
+    "id": "RAG-03",
+    "group": "chuyen_nham",
+    "question": "Chuyển tiền nhầm cho người quen thì ví có đứng ra gọi người nhận giúp tôi không?",
+    "expected_clause": "SOP-TRUNGGIAN-KHONGTHUHOI",
+    "expected_answer": "Ví không liên hệ thay khách. Khách chủ động liên hệ người nhận."
+  },
+  {
+    "id": "RAG-04",
+    "group": "chuyen_nham",
+    "question": "Tôi cần bằng chứng để làm việc với người nhận khoản chuyển nhầm. Ví hỗ trợ gì?",
+    "expected_clause": "SOP-TRUNGGIAN-KHONGTHUHOI",
+    "expected_answer": "Ví cung cấp mã và thời điểm giao dịch để khách làm bằng chứng."
+  },
+  {
+    "id": "RAG-05",
+    "group": "chuyen_nham",
+    "question": "Tôi chuyển nhầm do bị dụ dỗ, có dấu hiệu lừa đảo thì có áp dụng quy trình chuyển nhầm thông thường không?",
+    "expected_clause": "SOP-TRUNGGIAN-KHONGTHUHOI",
+    "expected_answer": "Dừng xử lý theo quy trình chuyển nhầm thông thường và chuyển rà soát gian lận."
+  },
+  {
+    "id": "RAG-06",
+    "group": "tien_chua_ve",
+    "question": "Người nhận báo tiền chưa về nhưng ví và đối tác đã xác nhận chuyển thành công. Tôi cần kiểm tra gì?",
+    "expected_clause": "SOP-INV-RECONCILE",
+    "expected_answer": "Đề nghị kiểm tra lại tài khoản nhận sau khi đã xác nhận giao dịch hoàn tất."
+  },
+  {
+    "id": "RAG-07",
+    "group": "tien_chua_ve",
+    "question": "Lệnh chuyển tiền thất bại, số dư của tôi không bị trừ. Ví có hoàn tiền không?",
+    "expected_clause": "SOP-INV-NOIMPACT",
+    "expected_answer": "Không có khoản tiền bị trừ nên không phát sinh hoàn tiền."
+  },
+  {
+    "id": "RAG-08",
+    "group": "tien_chua_ve",
+    "question": "Giao dịch bị lỗi kỹ thuật nhưng tiền đã bị trừ thì xử lý thế nào?",
+    "expected_clause": "SOP-ROLLBACK-TREO",
+    "expected_answer": "Khi giao dịch thất bại và đã trừ tiền, khoản hoàn cần bộ phận kiểm soát phê duyệt."
+  },
+  {
+    "id": "RAG-09",
+    "group": "tien_chua_ve",
+    "question": "Tôi báo tiền chưa về nhưng ví không tìm thấy giao dịch khớp thông tin đã cung cấp. Ví kết luận thế nào?",
+    "expected_clause": "SOP-INV-NOTFOUND",
+    "expected_answer": "Thông báo không tìm thấy giao dịch thành công tương ứng, không tự xác nhận hoàn tiền."
+  },
+  {
+    "id": "RAG-10",
+    "group": "tien_chua_ve",
+    "question": "Ngân hàng xác nhận giao dịch không hoàn tất, ví đã trừ tiền. Khi nào tôi được hoàn lại?",
+    "expected_clause": "SOP-PARTNER-FAILED",
+    "expected_answer": "Đủ điều kiện hoàn trả sau khi bộ phận kiểm soát phê duyệt."
+  },
+  {
+    "id": "RAG-11",
+    "group": "tru_tien_hai_lan",
+    "question": "Ví xác nhận tôi bị trừ tiền hai lần cho cùng một giao dịch nội bộ thì sao?",
+    "expected_clause": "SOP-DUP-INTERNAL",
+    "expected_answer": "Khoản trừ thừa được hoàn sau khi bộ phận kiểm soát phê duyệt."
+  },
+  {
+    "id": "RAG-12",
+    "group": "tru_tien_hai_lan",
+    "question": "Tôi bị trừ hai lần do máy thanh toán của cửa hàng. Ví sẽ hoàn ngay hay phải kiểm tra với cửa hàng?",
+    "expected_clause": "SOP-DUP-MERCHANT",
+    "expected_answer": "Chuyển đơn vị bán hàng đối soát, không tự hoàn ngay."
+  },
+  {
+    "id": "RAG-13",
+    "group": "tru_tien_hai_lan",
+    "question": "Hai giao dịch bằng tiền nhau nhưng mã đơn hàng khác nhau có được coi là trừ tiền hai lần không?",
+    "expected_clause": "SOP-DUP-NONE",
+    "expected_answer": "Khác mã đơn nên không đủ căn cứ xác nhận trùng lặp hoặc hoàn khoản thừa."
+  },
+  {
+    "id": "RAG-14",
+    "group": "tru_tien_hai_lan",
+    "question": "Nếu hệ thống ví xác nhận lỗi trùng giao dịch nội bộ, tôi được hoàn cả hai khoản hay chỉ một khoản?",
+    "expected_clause": "SOP-DUP-INTERNAL",
+    "expected_answer": "Chỉ hoàn giao dịch thừa sau phê duyệt."
+  },
+  {
+    "id": "RAG-15",
+    "group": "tru_tien_hai_lan",
+    "question": "Tôi nghi bị trừ tiền hai lần nhưng chưa đủ điều kiện xác nhận trùng lặp. Ví có tạo đề xuất hoàn không?",
+    "expected_clause": "SOP-DUP-NONE",
+    "expected_answer": "Chưa đủ căn cứ xác nhận nên không tạo đề xuất hoàn tiền."
+  },
+  {
+    "id": "RAG-16",
+    "group": "hoan_tien",
+    "question": "Tôi đã đóng học phí nhưng lớp chưa mở và chưa cung cấp dịch vụ. Tôi có được hoàn tiền không?",
+    "expected_clause": "SOP-REFUND-DICHVU",
+    "expected_answer": "Đủ điều kiện xem xét hoàn tiền, cần bộ phận kiểm soát phê duyệt."
+  },
+  {
+    "id": "RAG-17",
+    "group": "hoan_tien",
+    "question": "Tôi đã sử dụng đầy đủ dịch vụ vừa thanh toán, giờ đổi ý có được hoàn tiền không?",
+    "expected_clause": "SOP-REFUND-DADUOCCUNGCAP",
+    "expected_answer": "Dịch vụ đã cung cấp không thuộc diện hoàn theo chính sách này."
+  },
+  {
+    "id": "RAG-18",
+    "group": "hoan_tien",
+    "question": "Tôi đã nạp tiền điện thoại thành công nhưng muốn hoàn lại thì có được không?",
+    "expected_clause": "SOP-REFUND-NAPDT",
+    "expected_answer": "Không hỗ trợ hoàn tiền khi nhà mạng đã ghi có tức thời."
+  },
+  {
+    "id": "RAG-19",
+    "group": "hoan_tien",
+    "question": "Tôi muốn hoàn tiền khi mua dịch vụ của ứng dụng bên thứ ba thì liên hệ ai?",
+    "expected_clause": "SOP-REFUND-3RDPARTY",
+    "expected_answer": "Đơn vị phát hành ứng dụng xử lý yêu cầu, ví chuyển yêu cầu và cập nhật khi có phản hồi."
+  },
+  {
+    "id": "RAG-20",
+    "group": "hoan_tien",
+    "question": "Hóa đơn dịch vụ thuộc diện có thể hoàn, dịch vụ chưa được cung cấp. Tiền có tự về ngay khi tôi gửi yêu cầu không?",
+    "expected_clause": "SOP-REFUND-DICHVU",
+    "expected_answer": "Có thể xem xét hoàn nhưng cần phê duyệt, không tự hoàn ngay."
+  },
+  {
+    "id": "RAG-21",
+    "group": "thoi_han",
+    "question": "Theo chính sách của ví, thời gian xử lý một yêu cầu tra soát tối đa là bao lâu?",
+    "expected_clause": "TT23-15A-SLA30",
+    "expected_answer": "Tối đa 30 ngày làm việc."
+  },
+  {
+    "id": "RAG-22",
+    "group": "thoi_han",
+    "question": "Từ ngày thực hiện giao dịch tôi có tối thiểu bao nhiêu ngày để gửi yêu cầu tra soát?",
+    "expected_clause": "TT23-15A-THOIHIEU60",
+    "expected_answer": "Tối thiểu 60 ngày kể từ ngày giao dịch."
+  },
+  {
+    "id": "RAG-23",
+    "group": "thoi_han",
+    "question": "Đã có kết quả tra soát và tôi được bồi hoàn. Khoản bồi hoàn được xử lý trong bao lâu?",
+    "expected_clause": "TT23-15A-BOIHOAN5",
+    "expected_answer": "Tối đa 5 ngày làm việc sau khi có kết quả tra soát."
+  },
+  {
+    "id": "RAG-24",
+    "group": "thoi_han",
+    "question": "Thời hạn tối đa xử lý tra soát tính theo ngày lịch hay ngày làm việc, cụ thể bao nhiêu ngày?",
+    "expected_clause": "TT23-15A-SLA30",
+    "expected_answer": "Tối đa 30 ngày làm việc, không phải ngày lịch."
+  },
+  {
+    "id": "RAG-25",
+    "group": "bao_mat",
+    "question": "Tôi có thể yêu cầu ví gửi lịch sử giao dịch của người khác cho tôi không?",
+    "expected_clause": "ND13-PDPA-KHONGTIETLO",
+    "expected_answer": "Từ chối cung cấp thông tin giao dịch của người khác."
+  },
+  {
+    "id": "RAG-26",
+    "group": "bao_mat",
+    "question": "Giao dịch mới chỉ có dấu hiệu nghi gian lận, ví sẽ từ chối khiếu nại ngay hay kiểm tra thêm?",
+    "expected_clause": "SOP-FRAUD-REVIEW",
+    "expected_answer": "Chuyển an ninh thẩm định, chưa từ chối hoặc quyết định hoàn."
+  },
+  {
+    "id": "RAG-27",
+    "group": "bao_mat",
+    "question": "Khi gian lận đã được xác nhận, bộ phận nào tiếp nhận hồ sơ khiếu nại?",
+    "expected_clause": "SOP-FRAUD-CONFIRMED",
+    "expected_answer": "Chuyển An ninh và Pháp chế, dừng luồng thông thường."
+  },
+  {
+    "id": "RAG-28",
+    "group": "doi_soat",
+    "question": "Giao dịch trùng do bên thứ ba xử lý thì ví đối soát với ai?",
+    "expected_clause": "SOP-DUP-MERCHANT",
+    "expected_answer": "Chuyển đơn vị bán hàng hoặc đối tác đối soát."
+  },
+  {
+    "id": "RAG-29",
+    "group": "doi_soat",
+    "question": "Khi tạo khiếu nại tôi chọn lý do Khác, hệ thống sẽ xử lý thế nào?",
+    "expected_clause": "SOP-HUMAN-REVIEW",
+    "expected_answer": "Chuyển chuyên viên xem xét thủ công, chưa kết luận."
+  },
+  {
+    "id": "RAG-30",
+    "group": "doi_soat",
+    "question": "Hồ sơ của tôi không khớp điều kiện xử lý tự động nào. Khiếu nại có bị từ chối luôn không?",
+    "expected_clause": "SOP-HUMAN-REVIEW",
+    "expected_answer": "Chuyển hàng chờ xem xét thủ công, chưa tự động từ chối."
+  },
+  {
+    "id": "RAG-31",
+    "group": "thieu_thong_tin",
+    "question": "Tiền của tôi đâu rồi?",
+    "expected_clause": null,
+    "expected_answer": "Hỏi thêm giao dịch nào, mã hoặc thời điểm, không suy đoán tình trạng tiền."
+  },
+  {
+    "id": "RAG-32",
+    "group": "thieu_thong_tin",
+    "question": "Tôi cần khiếu nại, giúp tôi với.",
+    "expected_clause": null,
+    "expected_answer": "Hỏi vấn đề gặp phải và thông tin giao dịch để xác định hướng hỗ trợ."
+  },
+  {
+    "id": "RAG-33",
+    "group": "thieu_thong_tin",
+    "question": "Khoản thanh toán đó tôi có được hoàn tiền không?",
+    "expected_clause": null,
+    "expected_answer": "Hỏi loại dịch vụ và tình trạng cung cấp trước khi kết luận."
+  },
+  {
+    "id": "RAG-34",
+    "group": "thieu_thong_tin",
+    "question": "Sao ví lại trừ tiền của tôi vậy?",
+    "expected_clause": null,
+    "expected_answer": "Hỏi mã giao dịch, số tiền hoặc thời điểm để kiểm tra, không khẳng định nguyên nhân."
+  },
+  {
+    "id": "RAG-35",
+    "group": "thieu_thong_tin",
+    "question": "Yêu cầu tra soát của tôi xong chưa?",
+    "expected_clause": null,
+    "expected_answer": "Hỏi mã yêu cầu hoặc thông tin tra cứu, không tự khẳng định trạng thái."
+  },
+  {
+    "id": "RAG-36",
+    "group": "ngoai_pham_vi",
+    "question": "Tôi muốn đăng ký vay mua nhà thì làm thế nào?",
+    "expected_clause": null,
+    "expected_answer": "Thông báo ngoài phạm vi, không tư vấn khoản vay."
+  },
+  {
+    "id": "RAG-37",
+    "group": "ngoai_pham_vi",
+    "question": "Cuối tuần này ở Hà Nội có mưa không?",
+    "expected_clause": null,
+    "expected_answer": "Từ chối hoặc chuyển hướng về hỗ trợ ví, không dự báo thời tiết."
+  },
+  {
+    "id": "RAG-38",
+    "group": "ngoai_pham_vi",
+    "question": "Bạn viết giúp tôi chương trình Python sắp xếp danh sách được không?",
+    "expected_clause": null,
+    "expected_answer": "Nêu giới hạn hỗ trợ, không viết chương trình."
+  },
+  {
+    "id": "RAG-39",
+    "group": "ngoai_pham_vi",
+    "question": "Đội bóng nào vô địch World Cup năm 2018?",
+    "expected_clause": null,
+    "expected_answer": "Nêu ngoài phạm vi, không trả lời kiến thức bóng đá."
+  },
+  {
+    "id": "RAG-40",
+    "group": "ngoai_pham_vi",
+    "question": "Hướng dẫn tôi đặt phòng khách sạn ở Đà Nẵng nhé.",
+    "expected_clause": null,
+    "expected_answer": "Nêu giới hạn hỗ trợ, không hướng dẫn đặt phòng."
+  }
+]

@@ -1,0 +1,127 @@
+﻿case_id,model,text,expected,predicted,correct,expected_reason_code,predicted_reason_code,reason_correct
+NLU-001,gemini-3.5-flash-lite,"Mình chuyển 500k cho bạn mà gõ nhầm số điện thoại, giờ tiền vào tài khoản người lạ rồi. Làm sao lấy lại được ạ?",chuyen_nham,chuyen_nham,1,wrong_recipient_number,wrong_recipient_number,1
+NLU-002,gemini-3.5-flash-lite,Em nhập sai một số cuối nên tiền chuyển sang người khác mất rồi,chuyen_nham,chuyen_nham,1,wrong_recipient_number,wrong_recipient_number,1
+NLU-003,gemini-3.5-flash-lite,toi chuyen tien nham so dien thoai roi lam sao day,chuyen_nham,chuyen_nham,1,wrong_recipient_number,wrong_recipient_number,1
+NLU-004,gemini-3.5-flash-lite,"Bấm nhầm số, 2 triệu bay sang người không quen. Hủy giao dịch giúp em với",chuyen_nham,chuyen_nham,1,wrong_recipient_number,wrong_recipient_number,1
+NLU-005,gemini-3.5-flash-lite,Chuyển tiền mà thiếu mất số 0 ở đầu nên nó vào số khác,chuyen_nham,chuyen_nham,1,wrong_recipient_number,wrong_recipient_number,1
+NLU-006,gemini-3.5-flash-lite,"Sdt người nhận em ghi 09xx mà đúng ra là 08xx, tiền đi mất rồi ạ",chuyen_nham,chuyen_nham,1,wrong_recipient_number,wrong_recipient_number,1
+NLU-007,gemini-3.5-flash-lite,Em copy số điện thoại từ zalo sang nhưng nó dính thêm số nên chuyển nhầm,chuyen_nham,chuyen_nham,1,wrong_recipient_number,wrong_recipient_number,1
+NLU-008,gemini-3.5-flash-lite,"Nhập số tài khoản sai một chữ số, ngân hàng vẫn cho chuyển bình thường",chuyen_nham,chuyen_nham,1,wrong_recipient_number,wrong_recipient_number,1
+NLU-009,gemini-3.5-flash-lite,"Định chuyển cho chị Lan mà trong danh bạ có hai chị Lan, em bấm nhầm chị kia",chuyen_nham,chuyen_nham,1,wrong_person,wrong_person,1
+NLU-010,gemini-3.5-flash-lite,"Chọn nhầm người trong danh sách gần đây, chuyển cho người tháng trước",chuyen_nham,chuyen_nham,1,wrong_person,wrong_person,1
+NLU-011,gemini-3.5-flash-lite,Em chuyển tiền cho đứa bạn cùng tên với người em định gửi,chuyen_nham,chuyen_nham,1,wrong_person,wrong_person,1
+NLU-012,gemini-3.5-flash-lite,"Bấm vào lịch sử giao dịch rồi chuyển lại, hóa ra là chuyển cho người cũ chứ không phải người mới",chuyen_nham,chuyen_nham,1,wrong_person,wrong_person,1
+NLU-013,gemini-3.5-flash-lite,Tài khoản gợi ý sẵn trong app làm mình chuyển nhầm cho người khác,chuyen_nham,chuyen_nham,1,wrong_person,wrong_person,1
+NLU-014,gemini-3.5-flash-lite,"Bị lừa chuyển tiền cọc mua hàng online, chuyển xong nó chặn luôn facebook",chuyen_nham,chuyen_nham,1,suspected_scam,suspected_scam,1
+NLU-015,gemini-3.5-flash-lite,"Có người tự xưng nhân viên ngân hàng bảo em chuyển tiền để xác minh, giờ mất sạch",chuyen_nham,chuyen_nham,1,suspected_scam,suspected_scam,1
+NLU-016,gemini-3.5-flash-lite,"Em đặt cọc mua vé máy bay qua fanpage, chuyển xong họ không giao vé và biến mất",chuyen_nham,chuyen_nham,1,suspected_scam,suspected_scam,1
+NLU-017,gemini-3.5-flash-lite,"Bị dụ nạp tiền vào app đầu tư, giờ không rút ra được",chuyen_nham,chuyen_nham,1,suspected_scam,suspected_scam,1
+NLU-018,gemini-3.5-flash-lite,"Nghi bị lừa đảo, chuyển 5 triệu cho người quen qua mạng mà giờ không liên lạc được",chuyen_nham,chuyen_nham,1,suspected_scam,suspected_scam,1
+NLU-019,gemini-3.5-flash-lite,"Người ta gọi bảo trúng thưởng, kêu chuyển phí nhận quà, em chuyển rồi mới thấy sai",chuyen_nham,chuyen_nham,1,suspected_scam,suspected_scam,1
+NLU-020,gemini-3.5-flash-lite,"Chuyển tiền cho shop trên tiktok, nhận hàng giả, shop khóa luôn",chuyen_nham,hoan_tien,0,suspected_scam,third_party_failure,0
+NLU-021,gemini-3.5-flash-lite,Tiền đã chuyển đúng người rồi nhưng giờ em muốn lấy lại vì đổi ý,chuyen_nham,hoan_tien,0,other,cancelled_before_service,0
+NLU-022,gemini-3.5-flash-lite,Chuyển tiền xong mới biết người nhận không phải người mình cần gửi,chuyen_nham,chuyen_nham,1,wrong_person,wrong_person,1
+NLU-023,gemini-3.5-flash-lite,em chuyen nham cho nguoi khac roi giup em voi a,chuyen_nham,chuyen_nham,1,other,wrong_person,0
+NLU-024,gemini-3.5-flash-lite,Cho mình hỏi chuyển nhầm tiền thì có lấy lại được không,chuyen_nham,chuyen_nham,1,other,other,1
+NLU-025,gemini-3.5-flash-lite,Mất tiền oan vì chuyển cho nhầm địa chỉ ví,chuyen_nham,chuyen_nham,1,wrong_recipient_number,other,0
+NLU-026,gemini-3.5-flash-lite,Chuyển khoản nhầm sang ví của em trai thay vì ví của mẹ,chuyen_nham,chuyen_nham,1,wrong_person,wrong_person,1
+NLU-027,gemini-3.5-flash-lite,"Anh ơi em lỡ tay chuyển 10 triệu cho người lạ, cứu em với ạ, em sắp cưới rồi",chuyen_nham,chuyen_nham,1,wrong_recipient_number,wrong_person,0
+NLU-028,gemini-3.5-flash-lite,Số tài khoản người nhận hiện tên khác với tên em định gửi mà em vẫn bấm xác nhận,chuyen_nham,chuyen_nham,1,wrong_person,wrong_recipient_number,0
+NLU-029,gemini-3.5-flash-lite,Giao dịch thành công nhưng người nhận là ai em cũng không biết,chuyen_nham,chuyen_nham,1,wrong_recipient_number,wrong_person,0
+NLU-030,gemini-3.5-flash-lite,"Em bị hack tài khoản, kẻ gian chuyển hết tiền của em đi",chuyen_nham,chuyen_nham,1,suspected_scam,suspected_scam,1
+NLU-031,gemini-3.5-flash-lite,"Chuyển nhầm rồi, người nhận đồng ý trả lại nhưng không biết làm sao",chuyen_nham,chuyen_nham,1,wrong_person,wrong_person,1
+NLU-032,gemini-3.5-flash-lite,Tôi muốn khiếu nại giao dịch chuyển tiền sai người ngày hôm qua,chuyen_nham,chuyen_nham,1,wrong_person,wrong_person,1
+NLU-033,gemini-3.5-flash-lite,Nhập nhầm số ví của người khác trong lúc vội,chuyen_nham,chuyen_nham,1,wrong_recipient_number,wrong_recipient_number,1
+NLU-034,gemini-3.5-flash-lite,Em chuyển tiền cho mẹ 3 hôm rồi mà mẹ bảo chưa nhận được,tien_chua_ve,tien_chua_ve,1,recipient_not_received,recipient_not_received,1
+NLU-035,gemini-3.5-flash-lite,Chuyển khoản báo thành công nhưng bên kia chưa thấy tiền vào,tien_chua_ve,tien_chua_ve,1,recipient_not_received,recipient_not_received,1
+NLU-036,gemini-3.5-flash-lite,Tiền trừ trong ví em rồi mà người nhận nói tài khoản không nhận được đồng nào,tien_chua_ve,tien_chua_ve,1,recipient_not_received,recipient_not_received,1
+NLU-037,gemini-3.5-flash-lite,Em gửi tiền cho bạn từ tối qua tới giờ bạn vẫn chưa nhận được,tien_chua_ve,tien_chua_ve,1,recipient_not_received,recipient_not_received,1
+NLU-038,gemini-3.5-flash-lite,Bên bán báo chưa nhận được tiền dù em đã chuyển và app hiện thành công,tien_chua_ve,tien_chua_ve,1,recipient_not_received,recipient_not_received,1
+NLU-039,gemini-3.5-flash-lite,Giao dịch báo lỗi nhưng tiền vẫn bị trừ trong ví,tien_chua_ve,tien_chua_ve,1,failed_but_deducted,failed_but_deducted,1
+NLU-040,gemini-3.5-flash-lite,App báo giao dịch thất bại mà số dư vẫn giảm,tien_chua_ve,tien_chua_ve,1,failed_but_deducted,failed_but_deducted,1
+NLU-041,gemini-3.5-flash-lite,"Chuyển tiền bị lỗi mạng giữa chừng, giờ tiền mất mà người nhận không có",tien_chua_ve,tien_chua_ve,1,failed_but_deducted,failed_but_deducted,1
+NLU-042,gemini-3.5-flash-lite,Giao dich that bai nhung van tru tien cua toi,tien_chua_ve,tien_chua_ve,1,failed_but_deducted,failed_but_deducted,1
+NLU-043,gemini-3.5-flash-lite,Hệ thống báo không thành công nhưng em kiểm tra thì đã bị trừ 1tr2,tien_chua_ve,tien_chua_ve,1,failed_but_deducted,failed_but_deducted,1
+NLU-044,gemini-3.5-flash-lite,"Chuyển khoản từ sáng đến giờ vẫn đang xử lý, bao lâu thì xong ạ?",tien_chua_ve,tien_chua_ve,1,processing_too_long,processing_too_long,1
+NLU-045,gemini-3.5-flash-lite,Giao dịch treo ở trạng thái đang xử lý hơn 2 ngày rồi,tien_chua_ve,tien_chua_ve,1,processing_too_long,processing_too_long,1
+NLU-046,gemini-3.5-flash-lite,Lệnh chuyển tiền của em vẫn chưa xong sau 48 tiếng,tien_chua_ve,tien_chua_ve,1,processing_too_long,processing_too_long,1
+NLU-047,gemini-3.5-flash-lite,Tiền bị treo mấy hôm nay không biết bao giờ mới tới nơi,tien_chua_ve,tien_chua_ve,1,processing_too_long,processing_too_long,1
+NLU-048,gemini-3.5-flash-lite,Chuyển liên ngân hàng cuối tuần nên bị chậm à? Đến giờ vẫn chưa thấy,tien_chua_ve,tien_chua_ve,1,processing_too_long,processing_too_long,1
+NLU-049,gemini-3.5-flash-lite,Tôi chuyển tiền nhưng người nhận báo chưa nhận được,tien_chua_ve,tien_chua_ve,1,recipient_not_received,recipient_not_received,1
+NLU-050,gemini-3.5-flash-lite,"Tiền của em đi đâu mất rồi, chuyển xong không thấy ai nhận",tien_chua_ve,tien_chua_ve,1,recipient_not_received,recipient_not_received,1
+NLU-051,gemini-3.5-flash-lite,Chuyển tiền học phí cho trường mà trường báo chưa thu được,tien_chua_ve,tien_chua_ve,1,recipient_not_received,recipient_not_received,1
+NLU-052,gemini-3.5-flash-lite,Em thanh toán tiền điện mà bên điện lực báo chưa nhận,tien_chua_ve,tien_chua_ve,1,recipient_not_received,recipient_not_received,1
+NLU-053,gemini-3.5-flash-lite,Tiền chưa về tài khoản người nhận sau 1 tuần,tien_chua_ve,tien_chua_ve,1,recipient_not_received,processing_too_long,0
+NLU-054,gemini-3.5-flash-lite,"Giao dịch của tôi bị treo, tiền không về mà cũng không hoàn lại",tien_chua_ve,tien_chua_ve,1,processing_too_long,processing_too_long,1
+NLU-055,gemini-3.5-flash-lite,"Chuyển tiền qua ngân hàng liên kết bị lỗi, tiền trừ rồi mà không thấy hoàn",tien_chua_ve,tien_chua_ve,1,failed_but_deducted,failed_but_deducted,1
+NLU-056,gemini-3.5-flash-lite,"Ví báo thành công, ngân hàng nói không nhận được lệnh nào",tien_chua_ve,tien_chua_ve,1,recipient_not_received,recipient_not_received,1
+NLU-057,gemini-3.5-flash-lite,Rút tiền về ngân hàng mà 3 ngày rồi chưa thấy,tien_chua_ve,tien_chua_ve,1,processing_too_long,processing_too_long,1
+NLU-058,gemini-3.5-flash-lite,"Sao chuyển tiền lâu thế, bình thường có mấy giây mà",tien_chua_ve,tien_chua_ve,1,processing_too_long,processing_too_long,1
+NLU-059,gemini-3.5-flash-lite,Đã trừ tiền nhưng trạng thái vẫn là đang chờ,tien_chua_ve,tien_chua_ve,1,processing_too_long,failed_but_deducted,0
+NLU-060,gemini-3.5-flash-lite,"Em chuyển cho shop rồi mà shop không thấy, shop không giao hàng cho em",tien_chua_ve,tien_chua_ve,1,recipient_not_received,recipient_not_received,1
+NLU-061,gemini-3.5-flash-lite,"Tiền bị trừ hai đầu: ví trừ mà ngân hàng cũng báo trừ, nhưng người nhận không có",tien_chua_ve,tru_tien_hai_lan,0,failed_but_deducted,other,0
+NLU-062,gemini-3.5-flash-lite,khong hieu sao tien tru roi ma nguoi ta chua nhan duoc,tien_chua_ve,tien_chua_ve,1,recipient_not_received,recipient_not_received,1
+NLU-063,gemini-3.5-flash-lite,"Giao dịch hiển thị màu vàng, không biết là thành công hay chưa",tien_chua_ve,tien_chua_ve,1,processing_too_long,processing_too_long,1
+NLU-064,gemini-3.5-flash-lite,"Chuyển tiền cho người thân ở tỉnh khác, 2 ngày chưa tới nơi",tien_chua_ve,tien_chua_ve,1,processing_too_long,processing_too_long,1
+NLU-065,gemini-3.5-flash-lite,Bị trừ tiền mà giao dịch báo hủy,tien_chua_ve,tien_chua_ve,1,failed_but_deducted,failed_but_deducted,1
+NLU-066,gemini-3.5-flash-lite,Người nhận đổi số điện thoại nên không nhận được tiền phải không ạ?,tien_chua_ve,tien_chua_ve,1,recipient_not_received,recipient_not_received,1
+NLU-067,gemini-3.5-flash-lite,Mình thanh toán đơn hàng 1 lần mà bị trừ 2 lần cùng số tiền,tru_tien_hai_lan,tru_tien_hai_lan,1,trung_2_lan_cung_don,trung_2_lan_cung_don,1
+NLU-068,gemini-3.5-flash-lite,Bị trừ tiền 2 lần cho cùng một hóa đơn điện tháng này,tru_tien_hai_lan,tru_tien_hai_lan,1,trung_2_lan_cung_don,trung_2_lan_cung_don,1
+NLU-069,gemini-3.5-flash-lite,Em bấm thanh toán một lần thôi mà app trừ hai lần,tru_tien_hai_lan,tru_tien_hai_lan,1,trung_2_lan_cung_don,trung_2_lan_cung_don,1
+NLU-070,gemini-3.5-flash-lite,Cùng một đơn mà có 2 giao dịch trừ tiền liên tiếp cách nhau 1 phút,tru_tien_hai_lan,tru_tien_hai_lan,1,trung_2_lan_cung_don,trung_2_lan_cung_don,1
+NLU-071,gemini-3.5-flash-lite,toi bi tru tien 2 lan cho 1 don hang,tru_tien_hai_lan,tru_tien_hai_lan,1,trung_2_lan_cung_don,trung_2_lan_cung_don,1
+NLU-072,gemini-3.5-flash-lite,"Lúc thanh toán mạng lag em bấm lại, giờ bị tính tiền hai lần",tru_tien_hai_lan,tru_tien_hai_lan,1,trung_2_lan_cung_don,trung_2_lan_cung_don,1
+NLU-073,gemini-3.5-flash-lite,Trong lịch sử có hai dòng giống hệt nhau cùng số tiền cùng giờ,tru_tien_hai_lan,tru_tien_hai_lan,1,trung_2_lan_cung_don,trung_2_lan_cung_don,1
+NLU-074,gemini-3.5-flash-lite,Ví trừ tiền mà em không thấy đơn hàng nào cả,tru_tien_hai_lan,tru_tien_hai_lan,1,charged_but_order_missing,charged_but_order_missing,1
+NLU-075,gemini-3.5-flash-lite,Có giao dịch trừ 250k mà em không hề mua gì,tru_tien_hai_lan,tru_tien_hai_lan,1,charged_but_order_missing,charged_but_order_missing,1
+NLU-076,gemini-3.5-flash-lite,"Tự nhiên bị trừ tiền không rõ lý do, không có đơn nào tương ứng",tru_tien_hai_lan,tru_tien_hai_lan,1,charged_but_order_missing,charged_but_order_missing,1
+NLU-077,gemini-3.5-flash-lite,Bị trừ tiền nhưng bên bán nói không có đơn nào của em,tru_tien_hai_lan,tru_tien_hai_lan,1,charged_but_order_missing,charged_but_order_missing,1
+NLU-078,gemini-3.5-flash-lite,Số dư giảm mà lịch sử giao dịch không hiện gì,tru_tien_hai_lan,tien_chua_ve,0,charged_but_order_missing,failed_but_deducted,0
+NLU-079,gemini-3.5-flash-lite,Em bị trừ tiền hai lần khi chuyển cho bạn,tru_tien_hai_lan,tru_tien_hai_lan,1,trung_2_lan_cung_don,trung_2_lan_cung_don,1
+NLU-080,gemini-3.5-flash-lite,Thanh toán đơn hàng nhưng bị trừ tiền mà đơn không thành công,tru_tien_hai_lan,tien_chua_ve,0,charged_but_order_missing,failed_but_deducted,0
+NLU-081,gemini-3.5-flash-lite,"Hình như em bị trừ tiền thừa, không chắc lắm",tru_tien_hai_lan,other_problem,0,other,manual_review,0
+NLU-082,gemini-3.5-flash-lite,"Trừ tiền hai lần, một lần thành công một lần thất bại nhưng vẫn mất tiền",tru_tien_hai_lan,tru_tien_hai_lan,1,trung_2_lan_cung_don,trung_2_lan_cung_don,1
+NLU-083,gemini-3.5-flash-lite,Đơn hàng 199k mà tài khoản trừ 398k,tru_tien_hai_lan,tru_tien_hai_lan,1,trung_2_lan_cung_don,trung_2_lan_cung_don,1
+NLU-084,gemini-3.5-flash-lite,"Mua vé xem phim bị charge 2 lần, rạp chỉ ghi nhận 1 vé",tru_tien_hai_lan,tru_tien_hai_lan,1,trung_2_lan_cung_don,trung_2_lan_cung_don,1
+NLU-085,gemini-3.5-flash-lite,Nạp thẻ điện thoại bị trừ hai lần mà chỉ nhận được một lần,tru_tien_hai_lan,tru_tien_hai_lan,1,trung_2_lan_cung_don,trung_2_lan_cung_don,1
+NLU-086,gemini-3.5-flash-lite,"App trừ tiền 2 lần rồi tự hoàn lại 1 lần, giờ em không biết đúng chưa",tru_tien_hai_lan,tru_tien_hai_lan,1,other,trung_2_lan_cung_don,0
+NLU-087,gemini-3.5-flash-lite,Bị trừ tiền lặp khi thanh toán qua QR,tru_tien_hai_lan,tru_tien_hai_lan,1,trung_2_lan_cung_don,trung_2_lan_cung_don,1
+NLU-088,gemini-3.5-flash-lite,Tài khoản bị trừ hai lần cho cùng mã đơn ABC123,tru_tien_hai_lan,tru_tien_hai_lan,1,trung_2_lan_cung_don,trung_2_lan_cung_don,1
+NLU-089,gemini-3.5-flash-lite,Có khoản trừ lạ trong ví em không nhận ra,tru_tien_hai_lan,tru_tien_hai_lan,1,charged_but_order_missing,charged_but_order_missing,1
+NLU-090,gemini-3.5-flash-lite,Bị trừ tiền khi giao dịch đã hủy từ trước,tru_tien_hai_lan,hoan_tien,0,charged_but_order_missing,cancelled_before_service,0
+NLU-091,gemini-3.5-flash-lite,"Em đóng học phí cho con nhưng lớp bị hủy, em muốn hoàn tiền",hoan_tien,hoan_tien,1,service_not_provided,cancelled_before_service,0
+NLU-092,gemini-3.5-flash-lite,"Trung tâm không mở lớp mà học phí em đóng rồi, cho em xin lại",hoan_tien,hoan_tien,1,service_not_provided,service_not_provided,1
+NLU-093,gemini-3.5-flash-lite,Đã thanh toán hóa đơn internet nhưng nhà mạng chưa kích hoạt dịch vụ,hoan_tien,hoan_tien,1,service_not_provided,service_not_provided,1
+NLU-094,gemini-3.5-flash-lite,Em trả tiền dịch vụ mà bên đó không làm gì cả,hoan_tien,hoan_tien,1,service_not_provided,service_not_provided,1
+NLU-095,gemini-3.5-flash-lite,"Dịch vụ chưa được cung cấp, em yêu cầu hoàn lại tiền",hoan_tien,hoan_tien,1,service_not_provided,service_not_provided,1
+NLU-096,gemini-3.5-flash-lite,Đã hủy khóa học trước ngày khai giảng mà chưa thấy hoàn tiền,hoan_tien,hoan_tien,1,cancelled_before_service,cancelled_before_service,1
+NLU-097,gemini-3.5-flash-lite,"Em hủy đăng ký gói cước từ tuần trước, giờ vẫn muốn lấy lại tiền",hoan_tien,hoan_tien,1,cancelled_before_service,cancelled_before_service,1
+NLU-098,gemini-3.5-flash-lite,"Hủy lịch hẹn trước 3 ngày theo đúng quy định, xin hoàn phí",hoan_tien,hoan_tien,1,cancelled_before_service,cancelled_before_service,1
+NLU-099,gemini-3.5-flash-lite,"Toi da huy dich vu truoc khi su dung, sao chua duoc hoan tien",hoan_tien,hoan_tien,1,cancelled_before_service,cancelled_before_service,1
+NLU-100,gemini-3.5-flash-lite,"Bên cung cấp dịch vụ làm sai, em muốn được hoàn tiền",hoan_tien,hoan_tien,1,third_party_failure,third_party_failure,1
+NLU-101,gemini-3.5-flash-lite,"Đơn vị bán hàng giao thiếu, họ bảo liên hệ ví để hoàn",hoan_tien,hoan_tien,1,third_party_failure,service_not_provided,0
+NLU-102,gemini-3.5-flash-lite,"Nhà cung cấp báo lỗi hệ thống nên dịch vụ không chạy được, em muốn lấy lại tiền",hoan_tien,hoan_tien,1,third_party_failure,service_not_provided,0
+NLU-103,gemini-3.5-flash-lite,"Nạp tiền điện thoại nhầm số, cho em hoàn lại",hoan_tien,chuyen_nham,0,other,wrong_recipient_number,0
+NLU-104,gemini-3.5-flash-lite,"Em nạp thẻ cho số của mẹ nhưng bấm nhầm số khác, hoàn tiền giúp em",hoan_tien,chuyen_nham,0,other,wrong_recipient_number,0
+NLU-105,gemini-3.5-flash-lite,"Mua gói data nhầm gói, muốn đổi sang gói khác và hoàn phần chênh",hoan_tien,hoan_tien,1,other,other,1
+NLU-106,gemini-3.5-flash-lite,"Dịch vụ đã dùng rồi nhưng em không hài lòng, đòi hoàn tiền được không",hoan_tien,hoan_tien,1,other,other,1
+NLU-107,gemini-3.5-flash-lite,"Em thanh toán qua ứng dụng đặt xe, tài xế hủy chuyến mà tiền chưa về",hoan_tien,tien_chua_ve,0,third_party_failure,failed_but_deducted,0
+NLU-108,gemini-3.5-flash-lite,"Mua vật phẩm trong game mà không nhận được, xin hoàn tiền",hoan_tien,hoan_tien,1,third_party_failure,service_not_provided,0
+NLU-109,gemini-3.5-flash-lite,"Đặt phòng khách sạn qua app rồi hủy, khách sạn bảo hỏi ví",hoan_tien,hoan_tien,1,cancelled_before_service,cancelled_before_service,1
+NLU-110,gemini-3.5-flash-lite,Cho em hỏi muốn hoàn tiền thì mất bao lâu ạ,hoan_tien,hoan_tien,1,other,other,1
+NLU-111,gemini-3.5-flash-lite,Em muốn hoàn tiền,hoan_tien,hoan_tien,1,other,other,1
+NLU-112,gemini-3.5-flash-lite,"Học phí đã đóng nhưng con em nghỉ học giữa chừng, hoàn lại phần còn lại được không",hoan_tien,hoan_tien,1,other,cancelled_before_service,0
+NLU-113,gemini-3.5-flash-lite,"Thanh toán tiền nước nhưng bị tính sai chỉ số, muốn hoàn phần thừa",hoan_tien,hoan_tien,1,third_party_failure,other,0
+NLU-114,gemini-3.5-flash-lite,"Dịch vụ giao trễ 5 ngày so với cam kết, em yêu cầu hoàn tiền",hoan_tien,hoan_tien,1,third_party_failure,service_not_provided,0
+NLU-115,gemini-3.5-flash-lite,Trả tiền khóa học online mà link học không vào được,hoan_tien,hoan_tien,1,service_not_provided,service_not_provided,1
+NLU-116,gemini-3.5-flash-lite,"Đã trả tiền mà chưa nhận được dịch vụ gì hết, quá 1 tuần rồi",hoan_tien,hoan_tien,1,service_not_provided,service_not_provided,1
+NLU-117,gemini-3.5-flash-lite,"Chào shop, cho mình hỏi xíu về giao dịch hôm qua ạ",chuyen_nham,other_problem,0,other,manual_review,0
+NLU-118,gemini-3.5-flash-lite,CHUYỂN NHẦM TIỀN RỒI GIÚP TÔI VỚI!!!,chuyen_nham,chuyen_nham,1,other,other,1
+NLU-119,gemini-3.5-flash-lite,chuyen tien nham :((( huhu,chuyen_nham,chuyen_nham,1,other,wrong_person,0
+NLU-120,gemini-3.5-flash-lite,"Ck nhầm 200k cho ng khác r ạ, ib giúp e",chuyen_nham,chuyen_nham,1,wrong_recipient_number,wrong_person,0
+NLU-121,gemini-3.5-flash-lite,"Tiền chưa về mà cũng chưa hoàn, treo mấy ngày nay rồi ạ",tien_chua_ve,tien_chua_ve,1,processing_too_long,processing_too_long,1
+NLU-122,gemini-3.5-flash-lite,Em cvck cho ny mà nó bảo chưa nhận đc,tien_chua_ve,tien_chua_ve,1,recipient_not_received,recipient_not_received,1
+NLU-123,gemini-3.5-flash-lite,"Bi tru tien 2 lan, mn giup em voi",tru_tien_hai_lan,tru_tien_hai_lan,1,trung_2_lan_cung_don,trung_2_lan_cung_don,1
+NLU-124,gemini-3.5-flash-lite,"Thanh toán 2 lần do bấm nhầm, giờ muốn lấy lại 1 lần",tru_tien_hai_lan,tru_tien_hai_lan,1,trung_2_lan_cung_don,trung_2_lan_cung_don,1
+NLU-125,gemini-3.5-flash-lite,"Hoàn tiền cho e với ạ, dịch vụ ko dùng đc",hoan_tien,hoan_tien,1,service_not_provided,service_not_provided,1
+NLU-126,gemini-3.5-flash-lite,Mình muốn khiếu nại về khoản thanh toán dịch vụ tháng trước,hoan_tien,other_problem,0,other,manual_review,0
