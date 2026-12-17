@@ -67,13 +67,13 @@ def _existing(db: Session, key: str) -> TransferResponse | None:
     raise _error("DUPLICATE_INTENT", status.HTTP_409_CONFLICT)
 
 
-@router.post("/transfers/prepare")
+@router.post("/transfers/prepare", response_model=None)
 def prepare_transfer(
     request: TransferRequest,
     user_id: str = Depends(get_authenticated_user_id),
     db: Session = Depends(get_db),
     authorization: str = Header(""),
-):
+) -> dict[str, str]:
     return prepare(db, user_id, authorization, request)
 
 

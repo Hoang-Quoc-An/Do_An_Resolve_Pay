@@ -29,7 +29,9 @@ def test_conversation_and_intake_branches_have_one_merge_head() -> None:
 
     assert scripts.get_heads() == ["008_merge_staff_transfer_wallet"]
     assert set(scripts.get_revision("008_merge_staff_transfer_wallet").down_revision) == {
-        "007_staff_foreign_keys", "007_transfer_notice", "007_wallet_trace"
+        "007_staff_foreign_keys",
+        "007_transfer_notice",
+        "007_wallet_trace",
     }
     assert scripts.get_revision("007_staff_foreign_keys").down_revision == "006_merge_conv_intake"
     assert merge_revision is not None

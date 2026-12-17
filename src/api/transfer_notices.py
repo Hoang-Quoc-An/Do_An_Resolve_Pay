@@ -1,10 +1,11 @@
 from datetime import UTC, datetime
-from typing import Literal
+from typing import Literal, cast
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy import or_, select, update
+from sqlalchemy.engine import CursorResult
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -40,8 +41,10 @@ def _verified_notices():
     )
 
 
-@router.get("")
-def list_notices(user: str = Depends(get_authenticated_user_id), db: Session = Depends(get_db)):
+@router.get("", response_model=None)
+def list_notices(
+    user: str = Depends(get_authenticated_user_id), db: Session = Depends(get_db)
+) -> list[dict[str, object]]:
     rows = db.execute(
         _verified_notices()
         .add_columns(Customer.full_name, Customer.phone_number, TransferIntent.tx_id)
@@ -65,8 +68,10 @@ def list_notices(user: str = Depends(get_authenticated_user_id), db: Session = D
     ]
 
 
-@router.post("/{tx_id}/reply")
-def reply(tx_id: str, body: Reply, user: str = Depends(get_authenticated_user_id), db: Session = Depends(get_db)):
+@router.post("/{tx_id}/reply", response_model=None)
+def reply(
+    tx_id: str, body: Reply, user: str = Depends(get_authenticated_user_id), db: Session = Depends(get_db)
+) -> dict[str, str]:
     row = db.execute(
         _verified_notices().where(TransferNotice.tx_id == tx_id, TransferNotice.recipient_id == user)
     ).one_or_none()
@@ -77,16 +82,16 @@ def reply(tx_id: str, body: Reply, user: str = Depends(get_authenticated_user_id
         .where(TransferNotice.tx_id == tx_id, TransferNotice.recipient_id == user, TransferNotice.answer.is_(None))
         .values(answer=body.answer, answered_at=datetime.now(UTC))
     )
-    if result.rowcount != 1:
+    if cast(CursorResult, result).rowcount != 1:
         raise HTTPException(404, detail="Không có thông báo đang chờ phản hồi.")
     db.commit()
     return {"answer": body.answer}
 
 
-@router.post("/{tx_id}/return")
+@router.post("/{tx_id}/return", response_model=None)
 def confirm_return(
     tx_id: str, body: ReturnConfirmation, user: str = Depends(get_authenticated_user_id), db: Session = Depends(get_db)
-):
+) -> dict[str, str | None]:
     row = db.execute(
         _verified_notices().where(TransferNotice.tx_id == tx_id, TransferNotice.recipient_id == user)
     ).one_or_none()

@@ -97,7 +97,7 @@ def create_complaint(
     # `otp_verified` và `account_id` phải nằm trong bản ghi SQL chứ không chỉ trong
     # bộ nhớ: sau khi tiến trình khởi động lại, ticket được dựng lại từ SQL và
     # engine cần đủ hai trường này để chạy lại điều tra.
-    form_data = {
+    form_data: dict[str, object] = {
         "merchant_type": request.merchant_type,
         "service_delivered": request.service_delivered,
         "note": request.note,

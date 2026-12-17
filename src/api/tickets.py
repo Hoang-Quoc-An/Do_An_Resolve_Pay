@@ -167,10 +167,15 @@ async def _run_and_persist_ticket(ticket: dict[str, Any]) -> dict[str, Any]:
         ticket.update(result)
         if isinstance(result.get("proposal"), dict):
             proposal = RefundProposal(**result["proposal"])
-            if proposal.clause_code in {"SOP-DUP-INTERNAL", "SOP-REFUND-DICHVU", "SOP-PARTNER-FAILED", "SOP-ROLLBACK-TREO"}:
+            if proposal.clause_code in {
+                "SOP-DUP-INTERNAL",
+                "SOP-REFUND-DICHVU",
+                "SOP-PARTNER-FAILED",
+                "SOP-ROLLBACK-TREO",
+            }:
                 proposal.status = ProposalStatus.INVESTIGATING
                 register_proposal(proposal)
-                screen_initial(ticket,proposal)
+                screen_initial(ticket, proposal)
             else:
                 register_proposal(proposal)
     except Exception as exc:
@@ -351,9 +356,10 @@ class SupplementReply(BaseModel):
     related: str | None = Field(default=None, max_length=100)
 
 
-@router.post("/tickets/{ticket_id}/supplement")
-def reply_to_staff(ticket_id: str, payload: SupplementReply,
-                   authenticated_user_id: Annotated[str, Depends(_ticket_customer_identity)]):
+@router.post("/tickets/{ticket_id}/supplement", response_model=None)
+def reply_to_staff(
+    ticket_id: str, payload: SupplementReply, authenticated_user_id: Annotated[str, Depends(_ticket_customer_identity)]
+) -> dict[str, str]:
     from src.services.approval_service import submit_supplement
 
     return submit_supplement(ticket_id, authenticated_user_id, payload.request_id, payload.note, payload.related)
@@ -418,7 +424,8 @@ async def get_ticket_detail(
         "response_message": progress["response_message"] if progress else _current_response_message(ticket, state),
         "transfer_status": progress["transfer_status"] if progress else None,
         "supplement": {"id": ticket["_reviews"][-1]["id"], "tx": ticket.get("tx_id")}
-        if state == "INVESTIGATING" and ticket.get("_reviews") and ticket["_reviews"][-1]["waiting"] else None,
+        if state == "INVESTIGATING" and ticket.get("_reviews") and ticket["_reviews"][-1]["waiting"]
+        else None,
         "ticket_id": ticket_id,
         "customer_id": customer_id,
         "category": ticket.get("category", "tru_tien_hai_lan"),

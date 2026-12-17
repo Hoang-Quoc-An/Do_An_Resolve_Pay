@@ -1,6 +1,7 @@
 """Only a recorded reply. This module never posts a journal or proposes a refund."""
 
 from datetime import UTC, datetime
+from typing import cast
 
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -83,7 +84,8 @@ def verified_accounts(db: Session, ticket: Ticket) -> tuple[str, str] | None:
 def notify_if_verified(db: Session, ticket: Ticket) -> bool:
     if not verified_accounts(db, ticket):
         return False
-    tx = db.get(Transaction, ticket.tx_id)
+    # verified_accounts already checked this transaction in the same session.
+    tx = cast(Transaction, db.get(Transaction, ticket.tx_id))
     existing = db.get(TransferNotice, tx.tx_id)
     if existing:
         return existing.ticket_id == ticket.ticket_id

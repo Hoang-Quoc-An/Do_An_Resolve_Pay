@@ -11,7 +11,9 @@ from src.services.db import SessionLocal
 
 
 async def _token(client) -> str:
-    response = await client.post("/api/v1/auth/verify", json={"phone_number": "0901234567", "password": "resolvepay-demo"})
+    response = await client.post(
+        "/api/v1/auth/verify", json={"phone_number": "0901234567", "password": "resolvepay-demo"}
+    )
     return response.json()["session_token"]
 
 

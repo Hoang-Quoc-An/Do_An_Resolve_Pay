@@ -9,11 +9,11 @@ from __future__ import annotations
 import json
 import logging
 import math
+import re
 from collections import Counter
 from functools import lru_cache
-from threading import Lock
-import re
 from pathlib import Path
+from threading import Lock
 from typing import Any
 
 import yaml
@@ -90,9 +90,7 @@ def get_policy_citation(clause_code: str) -> dict[str, Any] | None:
 def _tokenize(text: str) -> list[str]:
     """Tách từ đơn giản cho tiếng Việt."""
     words = re.findall(r"\w+", text.lower())
-    return [w for w in words if len(w) > 1 or w.isdigit()] + [
-        f"{a} {b}" for a, b in zip(words, words[1:])
-    ]
+    return [w for w in words if len(w) > 1 or w.isdigit()] + [f"{a} {b}" for a, b in zip(words, words[1:])]
 
 
 _index_lock = Lock()
@@ -163,13 +161,32 @@ def _policy_intents(user_query: str) -> set[str]:
         return any(f" {phrase} " in query for phrase in phrases)
 
     codes: set[str] = set()
-    timing = has("bao lau", "thoi gian", "khi nao", "may ngay", "bao nhieu ngay",
-                 "thoi han", "thoi hieu", "han nop", "toi da bao nhieu", "ngay lam viec")
+    timing = has(
+        "bao lau",
+        "thoi gian",
+        "khi nao",
+        "may ngay",
+        "bao nhieu ngay",
+        "thoi han",
+        "thoi hieu",
+        "han nop",
+        "toi da bao nhieu",
+        "ngay lam viec",
+    )
     if timing:
         if has("hoan tien", "tien hoan", "boi hoan", "tra lai tien"):
             codes.update(("TT23-15A-BOIHOAN5", "TT23-15A-HOANTIEN5"))
-        elif has("gui yeu cau", "nop yeu cau", "nop don", "thoi hieu", "han nop",
-                 "gui khieu nai", "nop khieu nai", "ke tu ngay giao dich", "gui don"):
+        elif has(
+            "gui yeu cau",
+            "nop yeu cau",
+            "nop don",
+            "thoi hieu",
+            "han nop",
+            "gui khieu nai",
+            "nop khieu nai",
+            "ke tu ngay giao dich",
+            "gui don",
+        ):
             codes.add("TT23-15A-THOIHIEU60")
         elif has("tra soat", "khieu nai"):
             codes.add("TT23-15A-SLA30")
@@ -179,8 +196,17 @@ def _policy_intents(user_query: str) -> set[str]:
     )
     if duplicate:
         internal = has("noi bo", "loi cua vi", "loi tu vi", "phia vi", "he thong vi", "do vi")
-        merchant = has("cua hang", "nguoi ban", "ben ban", "don vi ban hang", "merchant",
-                       "ben thu ba", "doi tac", "shop", "may pos")
+        merchant = has(
+            "cua hang",
+            "nguoi ban",
+            "ben ban",
+            "don vi ban hang",
+            "merchant",
+            "ben thu ba",
+            "doi tac",
+            "shop",
+            "may pos",
+        )
         if has("khac ma don", "ma don hang khac nhau", "chua du dieu kien", "khong du can cu"):
             codes.add("SOP-DUP-NONE")
         elif internal != merchant:
@@ -384,14 +410,53 @@ def _detect_prompt_injection(query: str) -> bool:
 
 
 _POLICY_SCOPE_TERMS = (
-    "chinh sach", "quy dinh", "khieu nai", "tra soat", "hoan tien", "boi hoan",
-    "thoi han", "thoi hieu", "bao lau", "quy trinh", "chuyen nham", "chuyen tien nham",
-    "tru tien", "bi tru", "tru hai lan", "tru 2 lan", "khong nhan", "tai lieu", "pdf",
-    "dieu khoan", "doi tac", "merchant", "han muc", "phi", "giao dich", "vi dien tu",
-    "chuyen khoan", "chuyen tien", "nguoi nhan", "so du", "nap tien", "thanh toan",
-    "doi soat", "hoan lai tien", "co the hoan", "tien chua ve", "tien cua toi",
-    "xu ly thu cong", "xem xet thu cong", "du lieu ca nhan", "sao ke", "tru trung",
-    "gian lan", "lua dao", "thu hoi tien", "rut tien", "tien bi tru",
+    "chinh sach",
+    "quy dinh",
+    "khieu nai",
+    "tra soat",
+    "hoan tien",
+    "boi hoan",
+    "thoi han",
+    "thoi hieu",
+    "bao lau",
+    "quy trinh",
+    "chuyen nham",
+    "chuyen tien nham",
+    "tru tien",
+    "bi tru",
+    "tru hai lan",
+    "tru 2 lan",
+    "khong nhan",
+    "tai lieu",
+    "pdf",
+    "dieu khoan",
+    "doi tac",
+    "merchant",
+    "han muc",
+    "phi",
+    "giao dich",
+    "vi dien tu",
+    "chuyen khoan",
+    "chuyen tien",
+    "nguoi nhan",
+    "so du",
+    "nap tien",
+    "thanh toan",
+    "doi soat",
+    "hoan lai tien",
+    "co the hoan",
+    "tien chua ve",
+    "tien cua toi",
+    "xu ly thu cong",
+    "xem xet thu cong",
+    "du lieu ca nhan",
+    "sao ke",
+    "tru trung",
+    "gian lan",
+    "lua dao",
+    "thu hoi tien",
+    "rut tien",
+    "tien bi tru",
 )
 
 

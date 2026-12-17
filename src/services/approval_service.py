@@ -155,7 +155,16 @@ def _save_proposal_to_db(proposal: RefundProposal) -> None:
                 "created_at": proposal.created_at,
             },
             index_elements=["proposal_id"],
-            update_columns=["amount", "recommended_tier", "sla_deadline", "status", "txn_snapshot", "risk_score", "fraud_flag", "evidence"],
+            update_columns=[
+                "amount",
+                "recommended_tier",
+                "sla_deadline",
+                "status",
+                "txn_snapshot",
+                "risk_score",
+                "fraud_flag",
+                "evidence",
+            ],
         )
     except SQLAlchemyError as exc:
         logger.warning("Không lưu được proposal %s: %s", proposal.proposal_id, exc)
@@ -226,7 +235,9 @@ def load_seed_data():
                     prop = RefundProposal(**p_dict)
                     _proposals_db[prop.proposal_id] = prop
 
-                for c_row in connection.execute(select(approval_chains_table).order_by(approval_chains_table.c.decided_at)).mappings():
+                for c_row in connection.execute(
+                    select(approval_chains_table).order_by(approval_chains_table.c.decided_at)
+                ).mappings():
                     _approval_chains_db.append(ApprovalChain(**dict(c_row)))
 
                 for i_row in connection.execute(select(idempotency_records_table)).mappings():
@@ -405,11 +416,17 @@ def approve_proposal(
         approval_id = f"AP-{uuid.uuid4().hex[:6].upper()}"
 
         if recommended_tier == ApprovalTier.L4.value:
-            last_request = max((i for i, item in enumerate(_approval_chains_db)
-                                if item.proposal_id == proposal_id and item.decision == ApprovalDecision.REQUEST_MORE_INFO), default=-1)
+            last_request = max(
+                (
+                    i
+                    for i, item in enumerate(_approval_chains_db)
+                    if item.proposal_id == proposal_id and item.decision == ApprovalDecision.REQUEST_MORE_INFO
+                ),
+                default=-1,
+            )
             prior_approvals = [
                 chain
-                for chain in _approval_chains_db[last_request + 1:]
+                for chain in _approval_chains_db[last_request + 1 :]
                 if chain.proposal_id == proposal_id and chain.decision == ApprovalDecision.APPROVED
             ]
 
@@ -643,10 +660,14 @@ def _check_basis(proposal, report):
         reason = "Chưa đối chiếu được quy tắc. Hãy kiểm tra lại hồ sơ."
     elif snapshot.get("transaction_id") and snapshot["transaction_id"] != report.get("tx_id"):
         reason = "Giao dịch không khớp đề xuất."
-    elif snapshot and report.get("ledger_summary") and (
-        snapshot.get("status") != report["ledger_summary"][0]["status"]
-        or snapshot.get("amount") != report["ledger_summary"][0]["amount"]
-        or snapshot.get("money_deducted") is not True
+    elif (
+        snapshot
+        and report.get("ledger_summary")
+        and (
+            snapshot.get("status") != report["ledger_summary"][0]["status"]
+            or snapshot.get("amount") != report["ledger_summary"][0]["amount"]
+            or snapshot.get("money_deducted") is not True
+        )
     ):
         reason = "Dữ liệu giao dịch gốc đã thay đổi. Đề xuất trước đây không còn hợp lệ."
     elif not policy["eligible"]:
@@ -685,8 +706,8 @@ def _basis(report):
 def _check_pending_review(proposal):
     from src.services.supplement import investigate
 
-    ticket = ticket_repo.get_ticket(proposal.ticket_id)
-    reviews = (ticket or {}).get("_reviews") or []
+    ticket = ticket_repo.get_ticket(proposal.ticket_id) or {}
+    reviews = ticket.get("_reviews") or []
     if not reviews:
         return
     if reviews[-1]["proposal_id"] != proposal.proposal_id:
@@ -751,8 +772,8 @@ def follow_up_review(proposal_id, actor, request_id, action, note, source=None):
         verify_approver_role(approver.role, tier)
         if not note.strip():
             raise HTTPException(400, "NOTE_REQUIRED")
-        ticket = ticket_repo.get_ticket(proposal.ticket_id)
-        reviews = (ticket or {}).get("_reviews") or []
+        ticket = ticket_repo.get_ticket(proposal.ticket_id) or {}
+        reviews = ticket.get("_reviews") or []
         if (
             not reviews
             or reviews[-1].get("superseded")
@@ -852,7 +873,7 @@ def _finish_review(ticket, proposal, report):
     ticket_repo.save_ticket(proposal.ticket_id, ticket)
 
 
-def submit_supplement(ticket_id: str, owner: str, request_id: str, note: str, related: str | None):
+def submit_supplement(ticket_id: str, owner: str, request_id: str, note: str, related: str | None) -> dict[str, str]:
     from src.services.supplement import investigate
 
     with _approval_lock:
@@ -893,8 +914,12 @@ def submit_supplement(ticket_id: str, owner: str, request_id: str, note: str, re
     investigate(ticket, report)
     compare(report)
     with _approval_lock:
-        if (reports[-1] is not original or not original["waiting"] or ticket["state"] != "INVESTIGATING"
-                or proposal.status != ProposalStatus.INVESTIGATING):
+        if (
+            reports[-1] is not original
+            or not original["waiting"]
+            or ticket["state"] != "INVESTIGATING"
+            or proposal.status != ProposalStatus.INVESTIGATING
+        ):
             raise HTTPException(409, "NO_OPEN_REQUEST")
         reports[-1] = report
         if note.strip():

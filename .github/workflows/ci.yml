@@ -51,7 +51,8 @@ jobs:
         env:
           TESTING: "true"
           APP_ENV: test
-          OPENAI_API_KEY: test-key
+          # A nonempty placeholder activates real LLM calls during investigation.
+          OPENAI_API_KEY: ""
           DATABASE_URL: sqlite:///./data/ci.db
           ENABLE_DEMO_FIXTURES: "true"
 
@@ -163,6 +164,8 @@ jobs:
           APP_ENV: development
           DATABASE_URL: sqlite:///./data/e2e.db
           DATABASE_SEED_ON_STARTUP: "true"
+          # Generate the duplicate payment only on this isolated demo API.
+          ENABLE_FAULT_INJECTION: "true"
 
       # Kiểm tra toàn tuyến trên tiến trình thật: xác thực khách, tạo khiếu nại,
       # engine điều tra, đăng nhập nhân viên, phê duyệt, audit trail.

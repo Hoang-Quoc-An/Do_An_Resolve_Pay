@@ -94,7 +94,7 @@ jobs:
         env:
           TESTING: "true"
           APP_ENV: test
-          OPENAI_API_KEY: test-key
+          OPENAI_API_KEY: ""
           DATABASE_URL: sqlite:///./data/release.db
           ENABLE_DEMO_FIXTURES: "true"
 
@@ -121,6 +121,7 @@ jobs:
           APP_ENV: development
           DATABASE_URL: sqlite:///./data/release-e2e.db
           DATABASE_SEED_ON_STARTUP: "true"
+          ENABLE_FAULT_INJECTION: "true"
           API_BASE_URL: http://127.0.0.1:8000
 
       - uses: actions/setup-node@v4
