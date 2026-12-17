@@ -63,5 +63,5 @@ export function summaryText(raw: string) {
   if (parts.workflow_version_id) result.push("Đã đối chiếu quy tắc trong phiên bản quy trình của hồ sơ.");
   if (result.length) return result.join(" ");
   if (Object.hasOwn(CLASSIFICATION_LABEL, raw)) return CLASSIFICATION_LABEL[raw];
-  return /[_={}\[\]]|^[A-Z0-9-]+$/.test(raw) || !raw.trim() ? "Xem chi tiết kỹ thuật để kiểm tra kết quả gốc." : raw;
+  return /[_={}[\]]|^[A-Z0-9-]+$/.test(raw) || !raw.trim() ? "Xem chi tiết kỹ thuật để kiểm tra kết quả gốc." : raw;
 }

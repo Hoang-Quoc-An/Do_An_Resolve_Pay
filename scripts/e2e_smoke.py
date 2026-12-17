@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Kiểm tra toàn tuyến trên một API đang chạy thật.
 
-Chạy đúng những gì người dùng làm: khách xác thực, chọn giao dịch, gửi khiếu
-nại, engine điều tra, nhân viên đăng nhập và phê duyệt, rồi tra audit trail.
-Không mock, không import code ứng dụng — chỉ gọi HTTP như client thật.
+Chỉ chạy trên API demo với SQLite riêng, dữ liệu mẫu và ENABLE_FAULT_INJECTION=true.
+Tạo một đơn hàng mô phỏng bị ghi nợ hai lần, xác minh thủ công, phê duyệt và kiểm tra
+số dư cùng nhật ký qua HTTP. Sau khi hoàn một lần, ví demo vẫn bị trừ tiền một đơn.
 
     python scripts/e2e_smoke.py [--base-url http://127.0.0.1:8000]
 """
@@ -17,10 +17,11 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from uuid import uuid4
 
 DEMO_PASSWORD = os.getenv("CUSTOMER_PASSWORD", "resolvepay-demo")
 DEMO_PHONE = "0901234567"
-DEMO_TX = "GD-3003"
+DEMO_AMOUNT = 3_200_000
 STAFF_PASSCODE = os.getenv("STAFF_PORTAL_PASSCODE", "resolvepay-demo")
 AUDIT_STAFF_ID = "nv_104"
 
@@ -54,6 +55,8 @@ def request(
             return json.loads(response.read() or b"{}")
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode(errors="replace")
+        if exc.code == 403 and "SCENARIO_NOT_ALLOWED" in detail:
+            raise SmokeError("Kịch bản double_click cần ENABLE_FAULT_INJECTION=true trên API demo cô lập.") from exc
         raise SmokeError(f"{method} {path} → HTTP {exc.code}: {detail}") from exc
     except urllib.error.URLError as exc:
         raise SmokeError(f"{method} {path} → không kết nối được: {exc.reason}") from exc
@@ -110,68 +113,64 @@ def run(base_url: str) -> None:
     except SmokeError as exc:
         check("401" in str(exc), f"Mật khẩu sai phải trả 401, nhận: {exc}")
 
+    step("mô phỏng một đơn hàng bị ghi nợ hai lần")
+    wallet = request(base_url, "GET", "/api/v1/wallet", token=customer_token)
+    order = f"E2E-{uuid4().hex}"
+    # Client cũ không có X-Confirmation-Id. Hai bút toán có thật nhưng thiếu
+    # lịch sử xác nhận, nên bắt buộc phải qua bước xác minh trước khi duyệt.
+    payment = request(
+        base_url,
+        "POST",
+        "/api/v1/payments",
+        {
+            "idempotency_key": order,
+            "merchant_id": "m_772",
+            "reference_code": order,
+            "amount": DEMO_AMOUNT,
+            "scenario": "double_click",
+        },
+        token=customer_token,
+    )
+    ids = payment["transaction_ids"]
+    check(len(ids) == 2 and all(ids) and ids[0] != ids[1], f"cần hai giao dịch khác nhau: {ids}")
+    tx_id, matched_id = ids
+    debited = request(base_url, "GET", "/api/v1/wallet", token=customer_token)
+    check(debited["balance"] == wallet["balance"] - 2 * DEMO_AMOUNT, "ví chưa bị trừ đúng hai lần")
+
     step("nạp giao dịch gần đây")
-    account_id = f"acc_{customer_id.removeprefix('cus_')}"
     transactions = request(
         base_url,
         "GET",
-        f"/api/v1/accounts/{account_id}/recent-transactions",
+        f"/api/v1/accounts/{wallet['account_id']}/recent-transactions",
         token=customer_token,
     )["transactions"]
-    check(len(transactions) > 0, "danh sách giao dịch rỗng")
-    check(
-        any(item["tx_id"] == DEMO_TX for item in transactions),
-        f"không thấy giao dịch {DEMO_TX} trong danh sách",
-    )
+    check(set(ids) <= {tx["tx_id"] for tx in transactions}, f"thiếu giao dịch của đơn {order}")
 
     step("gửi khiếu nại trùng lặp")
-    try:
-        created = request(
-            base_url,
-            "POST",
-            "/api/v1/complaints",
-            {
-                "category": "tru_tien_hai_lan",
-                "reason_code": "trung_2_lan_cung_don",
-                "tx_id": DEMO_TX,
-                "attachment": [],
-            },
-            token=customer_token,
-        )
-        ticket_id = created["ticket_id"]
-        needs_dispatch = created.get("state") == "NEW"
-    except SmokeError as exc:
-        # Lần chạy trước dừng giữa chừng để lại một ticket còn mở cho đúng giao
-        # dịch này. Chặn trùng là hành vi đúng, nên tiếp tục trên ticket đó thay
-        # vì coi là lỗi.
-        if "DUPLICATE_TICKET" not in str(exc):
-            raise
-        mine = request(base_url, "GET", "/api/v1/me/complaints", token=customer_token)["complaints"]
-        open_ticket = next(
-            (
-                item
-                for item in mine
-                if item["tx_id"] == DEMO_TX
-                and item["category"] == "tru_tien_hai_lan"
-                and item["state_group"] != "da_giai_quyet"
-            ),
-            None,
-        )
-        check(open_ticket is not None, f"trùng ticket nhưng không tìm thấy ca đang mở cho {DEMO_TX}")
-        ticket_id = open_ticket["ticket_id"]
-        needs_dispatch = False
-        step(f"dùng lại ticket còn mở {ticket_id} từ lần chạy trước")
+    created = request(
+        base_url,
+        "POST",
+        "/api/v1/complaints",
+        {
+            "category": "tru_tien_hai_lan",
+            "reason_code": "trung_2_lan_cung_don",
+            "tx_id": tx_id,
+            "attachment": [],
+        },
+        token=customer_token,
+    )
+    ticket_id = created["ticket_id"]
+    check(created["state"] == "NEW", f"trạng thái ban đầu sai: {created['state']}")
 
     step("engine điều tra chạy")
-    if needs_dispatch:
-        request(base_url, "POST", "/api/v1/tickets", {"ticket_id": ticket_id})
-    ticket = wait_for_state(base_url, ticket_id, customer_token, {"PENDING_APPROVAL"})
+    request(base_url, "POST", "/api/v1/tickets", {"ticket_id": ticket_id})
+    ticket = wait_for_state(base_url, ticket_id, customer_token, {"PENDING_HUMAN_REVIEW"})
     check(
         ticket["classification"] == "trung_lap_ky_thuat",
         f"phân loại sai: {ticket['classification']}",
     )
     check(
-        any("GD-3004" in item for item in ticket["evidence"]),
+        any(matched_id in item for item in ticket["evidence"]),
         f"thiếu bằng chứng giao dịch khớp: {ticket['evidence']}",
     )
     check(bool(ticket.get("state_label")), "thiếu state_label cho khách hàng")
@@ -185,12 +184,9 @@ def run(base_url: str) -> None:
 
     step("đề xuất được dựng với snapshot giao dịch")
     proposal = request(base_url, "GET", f"/api/v1/tickets/{ticket_id}/proposal")
-    check(
-        proposal["status"] in {"AWAITING_APPROVAL", "AWAITING_SECOND_APPROVAL"},
-        f"đề xuất phải đang chờ quyết định, nhận: {proposal['status']}",
-    )
-    check(proposal["amount"] == 3200000, f"số tiền đề xuất sai: {proposal['amount']}")
-    check(proposal["txn_snapshot"] is not None, "đề xuất thiếu txn_snapshot")
+    check(proposal["status"] == "INVESTIGATING", "đề xuất chưa xác minh phải chờ điều tra")
+    check(proposal["amount"] == DEMO_AMOUNT, f"số tiền đề xuất sai: {proposal['amount']}")
+    check((proposal.get("txn_snapshot") or {}).get("transaction_id") == tx_id, "snapshot không khớp giao dịch")
     proposal_id = proposal["proposal_id"]
 
     step("nhân viên đăng nhập cổng kiểm soát")
@@ -208,6 +204,38 @@ def run(base_url: str) -> None:
         f"cấp nhân viên không khớp hồ sơ: {staff['profile']} vs {required_tier}",
     )
 
+    step("xác minh thủ công hai bút toán của đơn hàng mô phỏng")
+    path = f"/api/v1/proposals/{proposal_id}"
+    report = request(base_url, "GET", f"{path}/case", token=staff_token)["reviews"][-1]
+    check(
+        report["tx_id"] == tx_id and report["matched_id"] == matched_id and report["matched"],
+        "báo cáo không khớp hai giao dịch",
+    )
+    check(report["confirmation_state"] == "unknown" and report["gaps"], "thiếu cảnh báo lịch sử xác nhận")
+    check(not report["blockers"], f"chưa đủ điều kiện xác minh: {report['blockers']}")
+    check(
+        len(report["ledger_summary"]) == 2
+        and all(
+            row["debits"] == row["credits"] == 1 and row["amount"] == DEMO_AMOUNT and not row["refunded"]
+            for row in report["ledger_summary"]
+        ),
+        "sổ cái chưa xác nhận đúng hai giao dịch chưa hoàn tiền",
+    )
+    verified = request(
+        base_url,
+        "POST",
+        f"{path}/follow-up",
+        {
+            "approver_id": staff_id,
+            "request_id": report["id"],
+            "action": "verify",
+            "source": f"Đơn mô phỏng {order} · {tx_id} và {matched_id}",
+            "note": "Đã đối chiếu một yêu cầu thanh toán và hai lần trừ tiền trong ví demo.",
+        },
+        token=staff_token,
+    )
+    check(verified["state"] == "PENDING_APPROVAL", f"sai trạng thái sau xác minh: {verified}")
+
     step("hồ sơ xuất hiện trong hàng chờ đúng cấp")
     queue = request(base_url, "GET", f"/api/v1/approval-queue?tier={required_tier}", token=staff_token)["proposals"]
     queued = next((item for item in queue if item["proposal_id"] == proposal_id), None)
@@ -216,7 +244,9 @@ def run(base_url: str) -> None:
     check(queued["classification"] == "trung_lap_ky_thuat", "hàng chờ thiếu kết luận điều tra")
 
     step("hồ sơ quyết định có đủ căn cứ và phản chứng")
-    case = request(base_url, "GET", f"/api/v1/proposals/{proposal_id}/case", token=staff_token)
+    case = request(base_url, "GET", f"{path}/case", token=staff_token)
+    check(case["proposal"]["status"] == "AWAITING_APPROVAL", "xác minh xong vẫn phải chờ phê duyệt")
+    check(case["reviews"][-1]["verified"] and not case["approval_chain"], "xác minh không được tính là ký duyệt")
     check(bool(case["policy"]["clause_code"]), "hồ sơ thiếu mã điều khoản")
     check(len(case["risk_factors"]) > 0, "hồ sơ thiếu mục phản chứng")
     check(len(case["timeline"]) > 0, "hồ sơ thiếu vết xử lý")
@@ -226,7 +256,7 @@ def run(base_url: str) -> None:
         request(
             base_url,
             "POST",
-            f"/api/v1/proposals/{proposal_id}/approve",
+            f"{path}/approve",
             {"approver_id": staff_id, "note": "không có token"},
         )
         raise SmokeError("phê duyệt không token lẽ ra phải bị chặn")
@@ -234,17 +264,7 @@ def run(base_url: str) -> None:
         check("401" in str(exc), f"phê duyệt không token phải trả 401, nhận: {exc}")
 
     step("nhân viên phê duyệt")
-    # Ký theo trạng thái thật của hồ sơ, không theo thứ tự cố định: hồ sơ cấp L4
-    # cần hai chữ ký của hai người khác nhau, và một lần chạy trước có thể đã để
-    # lại chữ ký đầu tiên.
-    already_signed = {entry["approver_id"] for entry in case["approval_chain"] if entry["decision"] == "APPROVED"}
-    candidates = [approver for approver in (staff_id, SECOND_L4_ID) if approver not in already_signed]
-    check(bool(candidates), f"không còn người duyệt hợp lệ; đã ký: {sorted(already_signed)}")
-
-    if already_signed:
-        step(f"tiếp tục hồ sơ đã có chữ ký của {sorted(already_signed)}")
-
-    decision = {"status": proposal["status"]}
+    candidates = [staff_id, SECOND_L4_ID] if required_tier == "L4" else [staff_id]
     for index, approver in enumerate(candidates):
         session = request(
             base_url,
@@ -255,11 +275,12 @@ def run(base_url: str) -> None:
         decision = request(
             base_url,
             "POST",
-            f"/api/v1/proposals/{proposal_id}/approve",
+            f"{path}/approve",
             {"approver_id": approver, "note": "Đã đối chiếu hai giao dịch trùng mã tham chiếu."},
             token=session["session_token"],
         )
         if decision["status"] == "APPROVED":
+            check(index == len(candidates) - 1, "hồ sơ L4 chưa đủ hai chữ ký")
             break
 
         check(
@@ -273,7 +294,7 @@ def run(base_url: str) -> None:
             request(
                 base_url,
                 "POST",
-                f"/api/v1/proposals/{proposal_id}/approve",
+                f"{path}/approve",
                 {"approver_id": approver, "note": "cùng một người ký hai lần"},
                 token=session["session_token"],
             )
@@ -289,6 +310,8 @@ def run(base_url: str) -> None:
     step("ticket đạt trạng thái cuối và câu chữ khách hàng đúng")
     settled = wait_for_state(base_url, ticket_id, customer_token, {"EXECUTED", "EXECUTION_FAILED"})
     check(settled["state"] == "EXECUTED", f"thực thi không thành công: {settled['state']}")
+    refunded = request(base_url, "GET", "/api/v1/wallet", token=customer_token)
+    check(refunded["balance"] == debited["balance"] + DEMO_AMOUNT, "số dư phải tăng đúng một khoản hoàn tiền")
     check(
         "đã hoàn tiền" in settled["state_label"].lower(),
         f"câu chữ EXECUTED sai: {settled['state_label']!r}",
@@ -308,7 +331,8 @@ def run(base_url: str) -> None:
     audit = request(base_url, "GET", f"/api/v1/tickets/{ticket_id}/audit", token=auditor["session_token"])
     check(audit["total_events"] > 0, "audit trail rỗng")
     actions = {entry["action"] for entry in audit["audit_trail"]}
-    check("CREATE_TICKET" in actions, f"audit thiếu bước tạo ticket: {sorted(actions)}")
+    expected = {"CREATE_TICKET", "supplement_verify", "approve_proposal", "execute_refund"}
+    check(expected <= actions, f"audit thiếu bước: {sorted(expected - actions)}")
     check(
         all(len(entry["input_hash"]) == 64 for entry in audit["audit_trail"]),
         "audit trail có bản ghi thiếu mã băm SHA-256",

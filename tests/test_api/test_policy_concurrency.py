@@ -22,14 +22,16 @@ def test_policy_calls_overlap_and_preserve_context(monkeypatch):
 
     async def run():
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as client:
-            responses = await asyncio.gather(*(
-                client.post(
-                    "/assistant/policy-question",
-                    headers={"Authorization": "Bearer " + AuthService.issue_session(f"user{i}")},
-                    json={"query": f"question{i}", "context": [f"prior{i}"]},
+            responses = await asyncio.gather(
+                *(
+                    client.post(
+                        "/assistant/policy-question",
+                        headers={"Authorization": "Bearer " + AuthService.issue_session(f"user{i}")},
+                        json={"query": f"question{i}", "context": [f"prior{i}"]},
+                    )
+                    for i in range(10)
                 )
-                for i in range(10)
-            ))
+            )
             for i, response in enumerate(responses):
                 assert response.json() == {"answer": f"question{i}", "context": [f"prior{i}"]}
 

@@ -139,8 +139,10 @@ class ReviewFollowUp(BaseModel):
     note: str = Field(min_length=1, max_length=1000)
 
 
-@router.post("/proposals/{proposal_id}/follow-up")
-def follow_up_endpoint(proposal_id: str, payload: ReviewFollowUp, authorization: str | None = Header(None)):
+@router.post("/proposals/{proposal_id}/follow-up", response_model=None)
+def follow_up_endpoint(
+    proposal_id: str, payload: ReviewFollowUp, authorization: str | None = Header(None)
+) -> dict[str, str]:
     actor = verify_token_approver(authorization, payload.approver_id)
     return follow_up_review(proposal_id, actor, payload.request_id, payload.action, payload.note, payload.source)
 

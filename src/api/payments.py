@@ -38,13 +38,13 @@ class PaymentResponse(BaseModel):
     transaction_ids: list[str] = Field(default_factory=list)
 
 
-@router.post("/payments/prepare")
+@router.post("/payments/prepare", response_model=None)
 def prepare_payment(
     request: PaymentRequest,
     user_id: str = Depends(get_authenticated_user_id),
     db: Session = Depends(get_db),
     authorization: str = Header(""),
-):
+) -> dict[str, str]:
     return prepare(db, user_id, authorization, request)
 
 

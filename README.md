@@ -225,11 +225,18 @@ Với L4, phản hồi `AWAITING_SECOND_APPROVAL` yêu cầu người khác đă
 |---|---|
 | `make check` | Ruff, kiểm tra định dạng, mypy và pytest với ngưỡng độ phủ 80% |
 | `make frontend-check` | ESLint, TypeScript, Vitest và build bằng vinext |
-| `make smoke` | Chạy [kịch bản HTTP](scripts/e2e_smoke.py) trên API demo đang hoạt động, có tạo và xử lý hồ sơ |
+| `make smoke` | Chạy [kịch bản HTTP](scripts/e2e_smoke.py) trên API thử nghiệm riêng, từ thanh toán trùng đến xác minh, phê duyệt và đối chiếu số dư |
 | `make corpus-nlu` | Tạo lại bộ dữ liệu NLU gán nhãn |
 | `.venv/bin/python scripts/eval_nlu.py` | Đo độ chính xác phân loại trên [corpus NLU](data/corpus/r1_nlu_corpus.json), ngưỡng đạt 85% |
 
-**Lưu ý khi chạy `make smoke`** — Script chờ `GD-3003` chuyển sang `PENDING_APPROVAL`. Trên dữ liệu mẫu mới, hồ sơ có thể dừng ở `PENDING_HUMAN_REVIEW` khiến script hết thời gian chờ. Xem [bài kiểm thử tích hợp](tests/test_integration/test_duplicate_complaint_flow.py) để thử luồng có bước xác minh thủ công trước khi duyệt.
+**Chỉ chạy smoke test trên cơ sở dữ liệu thử nghiệm riêng.** Kịch bản `double_click` tạo hai khoản ghi nợ 3.200.000 ₫ cho cùng một đơn hàng. Do thiếu dấu vết xác nhận trên ví, hồ sơ phải qua `PENDING_HUMAN_REVIEW`. Nhân viên xác minh hai bút toán trước khi duyệt. Script kiểm tra chỉ một khoản được hoàn, nên số dư ví thử nghiệm giảm 3.200.000 ₫ sau mỗi lần chạy thành công.
+
+Để thử trên Linux, macOS hoặc WSL, khởi động API trên một cổng riêng từ thư mục gốc, rồi chạy `make smoke API_BASE_URL=http://127.0.0.1:8010` ở terminal thứ hai. Dừng API bằng Ctrl+C khi hoàn tất.
+
+```bash
+DATABASE_URL="sqlite:///$(mktemp -d)/smoke.db" DATABASE_SEED_ON_STARTUP=true \
+  ENABLE_FAULT_INJECTION=true .venv/bin/uvicorn src.main:app --host 127.0.0.1 --port 8010
+```
 
 Các bài kiểm thử liên quan đến [chuyển trả](tests/test_api/test_transfer_notices.py), [điều tra bổ sung](tests/test_services/test_supplement.py) và [quyền nhân viên](tests/test_services/test_staff_directory.py) có thể chạy riêng bằng pytest.
 

@@ -701,7 +701,10 @@ def _build_confirmation(db: Session, intake: IntakeSession) -> IntakeConfirmatio
 
 
 def _offers_notice(confirmation: IntakeConfirmation) -> bool:
-    return confirmation.category == "chuyen_nham" and confirmation.reason_code in {"wrong_person", "wrong_recipient_number"}
+    return confirmation.category == "chuyen_nham" and confirmation.reason_code in {
+        "wrong_person",
+        "wrong_recipient_number",
+    }
 
 
 def _confirmation_question(confirmation: IntakeConfirmation) -> str:
